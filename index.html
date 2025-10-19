@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Câu hỏi bí mật gửi Lina 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffd6ec, #fff0f5, #ffe6f7);
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+    color: #c2185b;
+  }
+
+  h1 {
+    margin-top: 40px;
+    font-size: 3em;
+    text-shadow: 0 0 15px #ff80ab;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #ff80ab; }
+    to { text-shadow: 0 0 25px #f50057; }
+  }
+
+  .quiz-box {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+    width: 80%;
+    max-width: 700px;
+    margin: 40px auto;
+    font-size: 1.3em;
+    animation: fadeIn 1.5s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
+  }
+
+  .btn {
+    display: block;
+    background: #ff80ab;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 1em;
+    box-shadow: 0 0 15px rgba(255,105,180,0.5);
+    cursor: pointer;
+    margin: 12px auto;
+    width: 80%;
+    max-width: 300px;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    transform: scale(1.1);
+    background: #f50057;
+  }
+
+  .signature {
+    margin-top: 20px;
+    font-style: italic;
+    font-weight: bold;
+    color: #d81b60;
+  }
+
+  /* Trái tim bay */
+  .heart {
+    position: fixed;
+    bottom: 0;
+    color: #ff80ab;
+    animation: float 6s ease-in infinite;
+    font-size: 20px;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+  }
+
+  /* Pháo hoa */
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  #music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff80ab;
+    border: none;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 1em;
+    box-shadow: 0 0 15px rgba(255,105,180,0.5);
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #music-btn:hover {
+    transform: scale(1.1);
+    background: #f50057;
+  }
+</style>
+</head>
+<body>
+
+  <h1>💐 Gửi Lina yêu dấu 💐</h1>
+
+  <div class="quiz-box" id="quiz-box">
+    <p>Hôm nay là ngày gì nè, cô bé xinh đẹp của anh? 🥰</p>
+    <button class="btn" onclick="checkAnswer('a')">A. Ngày Quốc tế Hạnh Phúc 💫</button>
+    <button class="btn" onclick="checkAnswer('b')">B. Ngày 20/10 – Ngày Phụ Nữ Việt Nam 💐</button>
+    <button class="btn" onclick="checkAnswer('c')">C. Ngày Sinh nhật Duy 🎂</button>
+    <button class="btn" onclick="checkAnswer('d')">D. Ngày Siêu Anh Hùng Thế Giới 🦸‍♀️</button>
+  </div>
+
+  <audio id="bg-music" loop>
+    <source src="Từng Ngày Yêu Em.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-btn">🎵 Bật nhạc</button>
+
+  <canvas id="fireworks"></canvas>
+
+  <script>
+    // Tim bay 💖
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 200);
+
+    // Nút phát nhạc
+    const music = document.getElementById("bg-music");
+    const btn = document.getElementById("music-btn");
+    let playing = false;
+    btn.onclick = () => {
+      if (!playing) {
+        music.play();
+        btn.innerText = "🔇 Tắt nhạc";
+      } else {
+        music.pause();
+        btn.innerText = "🎵 Bật nhạc";
+      }
+      playing = !playing;
+    };
+
+    // Xử lý câu trả lời
+    function checkAnswer(choice) {
+      const box = document.getElementById("quiz-box");
+      if (choice === 'b') {
+        box.innerHTML = `
+          <p>🎉 Chính xác rồi, Lina của anh giỏi quá luôn! 🥰</p>
+          <p>Hôm nay là <b>20/10 – Ngày Phụ Nữ Việt Nam</b> 🌸</p>
+          <p>Anh chúc em luôn rạng rỡ nụ cười, luôn vui vẻ, đáng yêu và phải cẩn thận hơn đoa nhe hkkk — bởi vì em xứng đáng với tất cả điều tuyệt vời nhất trên đời này 💖</p>
+          <p>Anh chúc cục zangg của anh luôn có sức khoẻ hk có bệnh quài nx
+          <p> và không chỉ hôm nay mà cả về sau nữa em nhá💖</p>
+          <p>nên nhớ là em cũng phải được yêu thương biết kkk</p>
+          <p>Cảm ơn ebe đã đi cùng anh tới bây giờ:33 đây là lần 2 đc đón 20/10 cùng em anh mong con số này sẽ tăng mãi mãi<3</P>
+          <p class="signature">— Tình yêu của anh 💖Lina💖 -</p>
+        `;
+        for (let i = 0; i < 5; i++) createFirework();
+      } else {
+        box.innerHTML = `
+          <p>😆 Hihi, không phải đâu nè~</p>
+          <p>Thử nghĩ kỹ hơn đi cô gái đáng yêu của anh 💞</p>
+          <button class="btn" onclick="resetQuiz()">🔁 Chọn lại</button>
+        `;
+      }
+    }
+
+    function resetQuiz() {
+      const box = document.getElementById("quiz-box");
+      box.innerHTML = `
+        <p>Hôm nay là ngày gì nè, cô gái xinh đẹp của anh? 🥰</p>
+        <button class="btn" onclick="checkAnswer('a')">A. Ngày Quốc tế Hạnh Phúc 💫</button>
+        <button class="btn" onclick="checkAnswer('b')">B. Ngày 20/10 – Ngày Phụ Nữ Việt Nam 💐</button>
+        <button class="btn" onclick="checkAnswer('c')">C. Ngày Sinh nhật Duy 🎂</button>
+        <button class="btn" onclick="checkAnswer('d')">D. Ngày Siêu Anh Hùng Thế Giới 🦸‍♀️</button>
+      `;
+    }
+
+    // Pháo hoa 🎆
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let fireworks = [];
+    function random(min, max) { return Math.random() * (max - min) + min; }
+
+    function createFirework() {
+      const firework = {
+        x: random(0, canvas.width),
+        y: canvas.height,
+        targetY: random(100, canvas.height / 2),
+        speed: random(3, 6),
+        particles: []
+      };
+      fireworks.push(firework);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      fireworks.forEach((f, i) => {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = "white";
+        ctx.fill();
+        f.y -= f.speed;
+        if (f.y < f.targetY) {
+          for (let j = 0; j < 30; j++) {
+            f.particles.push({
+              x: f.x, y: f.y,
+              dx: random(-3, 3),
+              dy: random(-3, 3),
+              alpha: 1
+            });
+          }
+          fireworks.splice(i, 1);
+        }
+      });
+
+      fireworks.forEach(f => f.particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, ${random(100,255)}, ${random(150,255)}, ${p.alpha})`;
+        ctx.fill();
+        p.x += p.dx; p.y += p.dy;
+        p.alpha -= 0.02;
+      }));
+    }
+
+    setInterval(createFirework, 2000);
+    function loop() {
+      draw();
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
+
+
